@@ -1,0 +1,36 @@
+ALGORITHM AnalyzeSentence
+VAR
+  DECLARE length ← 0           // to count characters
+  DECLARE wordCount ← 0        // to count words
+  DECLARE vowelCount ← 0       // to count vowels
+  DECLARE prevChar ← ' '       // to track previous character
+  DECLARE ch ← ' '             // to store current character
+
+  PRINT "Enter a sentence ending with a period: "
+  READ ch 
+BEGIN 
+   WHILE ch ≠ '.' DO
+    length ← length + 1
+    // Count vowels
+    IF ch IN { 'a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U' } THEN
+      vowelCount ← vowelCount + 1
+    END IF
+
+    // Count words
+    IF ch = ' ' AND prevChar ≠ ' ' THEN
+      wordCount ← wordCount + 1
+    END IF
+
+    prevChar ← ch
+    READ ch
+END WHILE
+
+  // After the loop, the last word (before the period) hasn't been counted yet
+  IF prevChar ≠ ' ' AND prevChar ≠ '.' THEN
+    wordCount ← wordCount + 1
+  END IF
+
+  PRINT "Length = ", length
+  PRINT "Words = ", wordCount
+  PRINT "Vowels = ", vowelCount
+END
